@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập DOM - Tính toán cơ bản</title>
+    <link rel="shortcut icon" type="image/x-icon" href="./img/icon.png">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body>
+    <div class="container py-4">
+        <!-- Page Header -->
+        <div class="page-header">
+            <i class="bi bi-journal-bookmark-fill"></i>
+            <h1>Bài Tập DOM JavaScript</h1>
+            <p class="mb-0 opacity-75">Các bài tập tính toán cơ bản</p>
+        </div>
+
+        <div class="card w-100 w-md-75 mx-auto">
+            <div class="card-body">
+                <div class="row g-0">
+                    <!-- Sidebar Navigation -->
+                    <div class="col-12 col-md-4 col-lg-3 p-3 border-end">
+                        <div class="nav flex-column nav-pills" role="tablist">
+                            <button class="nav-link mb-2 active" data-bs-toggle="pill" data-bs-target="#bai1" type="button">
+                                <i class="bi bi-cash-coin"></i>
+                                <span>Bài 1</span>
+                            </button>
+                            <button class="nav-link mb-2" data-bs-toggle="pill" data-bs-target="#bai2" type="button">
+                                <i class="bi bi-calculator"></i>
+                                <span>Bài 2</span>
+                            </button>
+                            <button class="nav-link mb-2" data-bs-toggle="pill" data-bs-target="#bai3" type="button">
+                                <i class="bi bi-currency-dollar"></i>
+                                <span>Bài 3</span>
+                            </button>
+                            <button class="nav-link mb-2" data-bs-toggle="pill" data-bs-target="#bai4" type="button">
+                                <i class="bi bi-rulers"></i>
+                                <span>Bài 4</span>
+                            </button>
+                            <button class="nav-link mb-2" data-bs-toggle="pill" data-bs-target="#bai5" type="button">
+                                <i class="bi bi-hash"></i>
+                                <span>Bài 5</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="col-12 col-md-8 col-lg-9">
+                        <div class="tab-content">
+                            <div class="callout callout-warning">
+                                <p class="mb-0">❗ <b>Gợi ý tham khảo - Bạn có thể làm theo cách khác miễn đúng yêu cầu</b></p>
+                            </div>
+
+                            <!-- BÀI 1: Tính lương -->
+                            <div class="tab-pane fade show active" id="bai1">
+                                <h4 class="card--heading">
+                                    <i class="bi bi-cash-coin text-primary"></i>
+                                    <span>Tính tiền lương nhân viên</span>
+                                </h4>
+                                <div class="callout callout-info">
+                                    <p><b>Công thức:</b> Lương = Lương 1 ngày × số ngày làm</p>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="number" class="form-control form__input" id="inputNum1" placeholder="Lương 1 ngày (nghìn)">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="number" class="form-control form__input" id="inputNum2" placeholder="Số ngày làm">
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn--primary" id="btnSalary" type="button">
+                                            <i class="bi bi-calculator"></i>
+                                            <span>Tính lương</span>
+                                        </button>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="alert alert-success mb-0">👉 <span id="txtSalary">Kết quả sẽ hiển thị ở đây</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BÀI 2: Trung bình -->
+                            <div class="tab-pane fade" id="bai2">
+                                <h4 class="card--heading">
+                                    <i class="bi bi-calculator text-primary"></i>
+                                    <span>Tính giá trị trung bình</span>
+                                </h4>
+                                <div class="callout callout-info">
+                                    <p><b>Yêu cầu:</b> Nhập 5 số và tính giá trị trung bình</p>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-6 col-md-4"><input type="number" class="form-control form__input" id="num1" placeholder="Số 1"></div>
+                                    <div class="col-6 col-md-4"><input type="number" class="form-control form__input" id="num2" placeholder="Số 2"></div>
+                                    <div class="col-6 col-md-4"><input type="number" class="form-control form__input" id="num3" placeholder="Số 3"></div>
+                                    <div class="col-6 col-md-4"><input type="number" class="form-control form__input" id="num4" placeholder="Số 4"></div>
+                                    <div class="col-6 col-md-4"><input type="number" class="form-control form__input" id="num5" placeholder="Số 5"></div>
+                                    <div class="col-12">
+                                        <button class="btn btn--primary" id="btnTB" type="button">
+                                            <i class="bi bi-calculator"></i>
+                                            <span>Tính trung bình</span>
+                                        </button>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="alert alert-success mb-0">👉 <span id="txtTB">Kết quả sẽ hiển thị ở đây</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BÀI 3: Quy đổi tiền -->
+                            <div class="tab-pane fade" id="bai3">
+                                <h4 class="card--heading">
+                                    <i class="bi bi-currency-dollar text-primary"></i>
+                                    <span>Quy đổi USD sang VND</span>
+                                </h4>
+                                <div class="callout callout-info">
+                                    <p><b>Tỷ giá:</b> 1 USD = 23,500 VND</p>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="number" class="form-control form__input" id="usd" placeholder="Nhập số tiền USD">
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn--primary" id="btnCurrency" type="button">
+                                            <i class="bi bi-arrow-left-right"></i>
+                                            <span>Quy đổi ngay</span>
+                                        </button>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="alert alert-success mb-0">👉 <span id="txtCurrency">Kết quả sẽ hiển thị ở đây</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BÀI 4: Hình chữ nhật -->
+                            <div class="tab-pane fade" id="bai4">
+                                <h4 class="card--heading">
+                                    <i class="bi bi-rulers text-primary"></i>
+                                    <span>Diện tích & Chu vi hình chữ nhật</span>
+                                </h4>
+                                <div class="callout callout-info">
+                                    <p><b>Công thức:</b> Diện tích = dài × rộng | Chu vi = (dài + rộng) × 2</p>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="number" class="form-control form__input" id="width" placeholder="Chiều dài">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="number" class="form-control form__input" id="height" placeholder="Chiều rộng">
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn--primary" id="btnCal" type="button">
+                                            <i class="bi bi-calculator"></i>
+                                            <span>Tính toán</span>
+                                        </button>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="alert alert-success mb-0">👉 <span id="txtCal">Kết quả sẽ hiển thị ở đây</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BÀI 5: Tổng 2 ký số -->
+                            <div class="tab-pane fade" id="bai5">
+                                <h4 class="card--heading">
+                                    <i class="bi bi-hash text-primary"></i>
+                                    <span>Tính tổng 2 ký số</span>
+                                </h4>
+                                <div class="callout callout-info">
+                                    <p><b>Yêu cầu:</b> Nhập số có 2 chữ số, tính tổng 2 chữ số đó</p>
+                                    <p class="mb-0"><b>Ví dụ:</b> 45 → 4 + 5 = 9</p>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="number" class="form-control form__input" id="number" placeholder="Số có 2 chữ số (10-99)" min="10" max="99">
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn--primary" id="btnSum" type="button">
+                                            <i class="bi bi-calculator"></i>
+                                            <span>Tính tổng</span>
+                                        </button>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="alert alert-success mb-0">👉 <span id="txtSum">Kết quả sẽ hiển thị ở đây</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <p class="text-center text-white mt-4 opacity-75">
+            <i class="bi bi-journal-code"></i> Bài tập DOM JavaScript | Made with <i class="bi bi-heart-fill text-danger"></i>
+        </p>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="./js/index.js"></script>
+</body>
+</html>

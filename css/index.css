@@ -1,0 +1,283 @@
+/**
+ * 📚 DOM Exercises - CSS Styles
+ * File: css/style.css
+ */
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--primary-gradient);
+    min-height: 100vh;
+    padding: 20px 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ========== CARD STYLES ========== */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+.card-body { 
+    padding: 0; 
+}
+
+/* ========== NAVIGATION PILLS ========== */
+.nav-pills .nav-link {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s;
+    background: #f8f9fa;
+    color: #495057;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+}
+
+.nav-pills .nav-link.active {
+    background: var(--primary-gradient);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+    background: #e9ecef;
+    transform: translateX(3px);
+}
+
+.nav-pills .nav-link i { 
+    font-size: 1.2em; 
+}
+
+/* ========== TAB CONTENT ========== */
+.tab-content {
+    padding: 25px;
+    background: #fff;
+    min-height: 400px;
+}
+
+/* ========== HEADINGS ========== */
+.card--heading {
+    color: #333;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px dashed #dee2e6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card--heading i { 
+    font-size: 1.5em; 
+}
+
+/* ========== CALLOUT BOXES ========== */
+.callout {
+    border-left: 4px solid;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.callout-info { 
+    border-left-color: #17a2b8; 
+    background: #f8fdff; 
+}
+
+.callout-warning { 
+    border-left-color: #ffc107; 
+    background: #fffcf0; 
+}
+
+/* ========== FORM INPUTS ========== */
+.form__input {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form__input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+    outline: none;
+}
+
+/* ========== BUTTONS ========== */
+.btn--primary {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    border-radius: 8px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn--primary:active { 
+    transform: scale(0.98); 
+}
+
+/* ========== ALERT BOXES ========== */
+.alert-success {
+    border-radius: 8px;
+    border: 2px solid #28a745;
+    background: #d4edda;
+    font-weight: 500;
+    margin-top: 15px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(-5px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.page-header i { 
+    font-size: 3em; 
+    margin-bottom: 10px; 
+}
+
+.page-header h1 { 
+    margin: 0; 
+    font-size: 1.8em; 
+    font-weight: 700; 
+}
+
+/* ========== FOOTER ========== */
+.text-center { text-align: center; }
+.text-white { color: white; }
+.text-primary { color: var(--primary-color) !important; }
+.mt-4 { margin-top: 2rem !important; }
+.mb-0 { margin-bottom: 0 !important; }
+.mb-2 { margin-bottom: 0.5rem !important; }
+.opacity-75 { opacity: 0.75; }
+.fw-bold { font-weight: 700 !important; }
+.border-end { border-right: 1px solid #dee2e6 !important; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .nav-pills {
+        flex-direction: row !important;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scrollbar-width: none;
+    }
+    
+    .nav-pills::-webkit-scrollbar { 
+        display: none; 
+    }
+    
+    .nav-pills .nav-link {
+        flex: 0 0 auto;
+        margin-right: 8px;
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+    
+    .tab-content {
+        padding: 15px;
+    }
+    
+    .card--heading {
+        font-size: 1.2em;
+    }
+}
+
+/* ========== GRID UTILITIES ========== */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -10px;
+}
+
+[class*="col-"] {
+    padding: 0 10px;
+}
+
+.col-6 { flex: 0 0 50%; max-width: 50%; }
+.col-12 { flex: 0 0 100%; max-width: 100%; }
+
+@media (min-width: 768px) {
+    .col-md-4 { flex: 0 0 33.333%; max-width: 33.333%; }
+    .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+    .col-md-8 { flex: 0 0 66.666%; max-width: 66.666%; }
+    .w-md-75 { width: 75%; }
+}
+
+@media (min-width: 992px) {
+    .col-lg-3 { flex: 0 0 25%; max-width: 25%; }
+    .col-lg-9 { flex: 0 0 75%; max-width: 75%; }
+}
+
+.g-3 { gap: 1rem; }
+.g-0 { gap: 0; }
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.w-100 { width: 100%; }
+
+/* ========== SCROLLBAR STYLING ========== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
